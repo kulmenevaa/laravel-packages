@@ -1,0 +1,51 @@
+{
+    "name": "local/laravel-nats-queue",
+    "description": "Persistent Laravel queues backed by NATS JetStream",
+    "type": "library",
+    "license": "proprietary",
+    "keywords": [
+        "laravel",
+        "nats",
+        "jetstream",
+        "queue"
+    ],
+    "require": {
+        "php": "^8.2",
+        "basis-company/nats": "^1.2",
+        "illuminate/contracts": "^11.0|^12.0",
+        "illuminate/queue": "^11.0|^12.0",
+        "illuminate/support": "^11.0|^12.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "mockery/mockery": "^1.6",
+        "orchestra/testbench": "^9.0|^10.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Local\\LaravelNats\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Local\\LaravelNats\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Local\\LaravelNats\\NatsServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test-unit": "phpunit --testsuite Unit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
